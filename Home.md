@@ -1,1 +1,1 @@
-Welcome to the ssc-client-go wiki!
+Welcome to the splunk-cloud-go wiki!
