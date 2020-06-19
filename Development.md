@@ -1,10 +1,36 @@
-### Install development tools
-* Install local development tools using `make install_local`
-### Running a stubby server locally for testing
-* Download the shared stubby Docker image using `jet load ssc-sdk-shared-stubby`
-* Run the stubby server locally with `make stubby_local`
-* Test by visiting http://localhost:8882/error in your browser. You should see `{"message":"Something exploded"}`
-* NOTE: At the moment the stubby container does not fail gracefully, you may need to stop and rm all containers in another shell terminal using `docker stop $(docker ps -a -q)` and `docker rm $(docker ps -a -q)`
-### Making updates to imported libraries
-* This repo uses `dep` for dependency management
-* If you have imported an outside library as part of your changes and are seeing errors when running `make vet` such as `cannot find package` you will need to update the dependencies using `make dependencies_update` which may regenerate the `Gopkg.*` files. Changes to the `Gopkg.*` should be commited along with your imports in code.
+Quick Start
+
+## Requirements
+
+- Homebrew
+
+## Setup
+
+```
+brew install golang # and set up your environment
+brew install jq
+```
+
+## Run Unit Tests
+
+```
+make test_unit
+```
+
+# Contribution Guide
+## Project Setup
+1. Clone this repo into any location, since we're using modules it is recommended this actually be outside of your $GOPATH e.g. `git clone https://github.com/splunk/splunk-cloud-sdk-go.git ~/src/splunk-cloud-sdk-go`
+2. Enter the cloned repo with `cd ~/src/splunk-cloud-sdk-go` replacing the path for whatever you cloned to in step 1
+3. Setup required development using `make setup`
+4. Now you should be able to build with `make build`
+5. The newly-built scloud binary with any changes you have made should now available in `bin/scloud`
+
+## Lint
+- Make sure your code is passing linting using `make lint`
+
+## Vet
+- Make sure your code is passing go vet using `make vet`
+
+## Format
+Automatically format your code with gofmt and goimports using `make format` and commit any formatting changes
+
