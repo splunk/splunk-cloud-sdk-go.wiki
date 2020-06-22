@@ -34,3 +34,5 @@ make test_unit
 ## Format
 Automatically format your code with gofmt and goimports using `make format` and commit any formatting changes
 
+## Add new project dependencies
+We have added the `mod=readonly` flag to our `go build` commands to prevent automatic updating of go.mod to track new dependencies in order to prevent accidental updates/changes in CI. If you need to add a dependency so that this project and its imports will build correctly please use `go get` which will update `go.mod` and `go.sum` and check in those changes.
